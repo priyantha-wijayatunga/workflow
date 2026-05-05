@@ -1,0 +1,419 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: trend_final
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: bc185676-b88e-45d7-9e98-f77a2757fc7b
+    name: trend_api_base_url
+    selector:
+    - env
+    - trend_api_base_url
+    value: http://host.docker.internal:4143
+    value_type: string
+  - description: ''
+    id: c9e07776-9e7a-4616-a5e2-570185481401
+    name: point_anomaly_base_url
+    selector:
+    - env
+    - point_anomaly_base_url
+    value: http://host.docker.internal:4142
+    value_type: string
+  - description: ''
+    id: 24a72e41-b599-441d-951c-c245fc627523
+    name: clickhouse_api_base_url
+    selector:
+    - env
+    - clickhouse_api_base_url
+    value: http://host.docker.internal:4141
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1762164465911-source-1762164758950-target
+      source: '1762164465911'
+      sourceHandle: source
+      target: '1762164758950'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: 1762164758950-source-1762176999876-target
+      source: '1762164758950'
+      sourceHandle: source
+      target: '1762176999876'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: 1762176999876-source-1763893148215-target
+      source: '1762176999876'
+      sourceHandle: source
+      target: '1763893148215'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: end
+      id: 1763893148215-source-1762165019539-target
+      source: '1763893148215'
+      sourceHandle: source
+      target: '1762165019539'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: site_id
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: site_id
+        - default: ''
+          hint: ''
+          label: start_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: start_date
+        - default: ''
+          hint: ''
+          label: end_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: end_date
+        - default: ''
+          hint: ''
+          label: metric
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: metric
+        - default: '10'
+          hint: ''
+          label: penalty
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: penalty
+        - default: l2
+          hint: ''
+          label: model
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: model
+        - default: '10'
+          hint: ''
+          label: min_seg_size
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: min_size
+        - default: '2'
+          hint: ''
+          label: jump
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: jump
+        - default: ''
+          hint: ''
+          label: attribute
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: attribute
+        - default: '10'
+          hint: ''
+          label: top_cat
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: top_cat
+        - default: '0.35'
+          hint: ''
+          label: min_correlation_threshold
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: min_correlation_threshold
+        - default: 'true'
+          hint: ''
+          label: dryrun
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: dryrun
+      height: 394
+      id: '1762164465911'
+      position:
+        x: -365.4714976678216
+        y: 261
+      positionAbsolute:
+        x: -365.4714976678216
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-29
+            key: ''
+            type: text
+            value: "{\n  \"metric_name\": {{#1762164465911.metric#}},\n  \"start_date\"\
+              : \"{{#1762164465911.start_date#}}\",\n  \"end_date\": \"{{#1762164465911.end_date#}}\"\
+              ,\n  \"idsite\": {{#1762164465911.site_id#}}\n}"
+          type: json
+        headers: content-type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Decompose Timeseries
+        type: http-request
+        url: '{{#env.clickhouse_api_base_url#}}/data/fetch-decomposed-timeseries'
+        variables: []
+      height: 155
+      id: '1762164758950'
+      position:
+        x: -54.193149946586345
+        y: 282
+      positionAbsolute:
+        x: -54.193149946586345
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1763893148215'
+          - body
+          value_type: string
+          variable: result
+        selected: false
+        title: End
+        type: end
+      height: 87
+      id: '1762165019539'
+      position:
+        x: 857.7130096824811
+        y: 282
+      positionAbsolute:
+        x: 857.7130096824811
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-506
+            key: ''
+            type: text
+            value: "{\n \"decompose_result\": {{#1762164758950.body#}},\n  \"pen\"\
+              : {{#1762164465911.penalty#}},\n  \"model\": \"{{#1762164465911.model#}}\"\
+              ,\n  \"min_size\": {{#1762164465911.min_size#}},\n  \"jump\": {{#1762164465911.jump#}},\n\
+              \  \"start_date\": \"{{#1762164465911.start_date#}}\",\n  \"end_date\"\
+              : \"{{#1762164465911.end_date#}}\"\n}"
+          type: json
+        headers: content-type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Find change point in trend
+        type: http-request
+        url: '{{#env.trend_api_base_url#}}/trend/find_change_points_and_build_segments'
+        variables: []
+      height: 155
+      id: '1762176999876'
+      position:
+        x: 245.7670420187365
+        y: 282
+      positionAbsolute:
+        x: 245.7670420187365
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-1046
+            key: ''
+            type: text
+            value: "{\n  \"full_segmentation_result\": {{#1762176999876.body#}},\n\
+              \  \"site_id\": {{#1762164465911.site_id#}},\n  \"metric\": \"{{#1762164465911.metric#}}\"\
+              ,\n  \"attribute_column\": \"{{#1762164465911.attribute#}}\",\n  \"\
+              top_n\": {{#1762164465911.top_cat#}},\n  \"pen\": {{#1762164465911.penalty#}},\n\
+              \  \"model\": \"{{#1762164465911.model#}}\",\n  \"min_size\": {{#1762164465911.min_size#}},\n\
+              \  \"jump\": {{#1762164465911.jump#}},\n  \"min_correlation_threshold\"\
+              : {{#1762164465911.min_correlation_threshold#}},\n\"dryrun\": {{#1762164465911.dryrun#}}\n\
+              }"
+          type: json
+        headers: content-type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Correlation analysis
+        type: http-request
+        url: '{{#env.trend_api_base_url#}}/trend/correlation_analysis_all_segments'
+        variables: []
+      height: 155
+      id: '1763893148215'
+      position:
+        x: 556.71130433953
+        y: 282
+      positionAbsolute:
+        x: 556.71130433953
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 395.7940606404105
+      y: 389.1477279004116
+      zoom: 0.6708211124411317
+  rag_pipeline_variables: []

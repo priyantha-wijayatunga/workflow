@@ -1,0 +1,11 @@
+{
+  "decomposed_data": [
+    { "date": "2026-01-01", "resid": 0.10, "anomaly": 0 },
+    { "date": "2026-01-02", "resid": 0.12, "anomaly": 0 },
+    { "date": "2026-01-03", "resid": 0.11, "anomaly": 0 },
+    { "date": "2026-01-04", "resid": 1.40, "anomaly": 1 },
+    { "date": "2026-01-05", "resid": 0.09, "anomaly": 0 },
+    { "date": "2026-01-06", "resid": 0.08, "anomaly": 0 },
+    { "date": "2026-01-07", "resid": 0.10, "anomaly": 0 }
+  ]
+}

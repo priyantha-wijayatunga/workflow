@@ -1,0 +1,43 @@
+{
+  "data": [
+    {
+      "dimension_value": "A",
+      "anomaly_value": 50,
+      "normal_value": 160
+    },
+    {
+      "dimension_value": "B",
+      "anomaly_value": 50,
+      "normal_value": 40
+    },
+    {
+      "dimension_value": "C",
+      "anomaly_value": 120,
+      "normal_value": 80
+    },
+    {
+      "dimension_value": "D",
+      "anomaly_value": 30,
+      "normal_value": 120
+    },
+    {
+      "dimension_value": "E",
+      "anomaly_value": 80,
+      "normal_value": 100
+    },
+    {
+      "dimension_value": "F",
+      "anomaly_value": 20,
+      "normal_value": 60
+    },
+    {
+      "dimension_value": "G",
+      "anomaly_value": 150,
+      "normal_value": 40
+    }
+  ],
+  "options": {
+    "p_value_threshold": 0.05,
+    "diff_threshold_ratio": 0.02
+  }
+}

@@ -1,0 +1,648 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Point Anomaly Analysis
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1763566876598-source-1761142595643-target
+      source: '1763566876598'
+      sourceHandle: source
+      target: '1761142595643'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1761142595643-source-17636454434770-target
+      source: '1761142595643'
+      sourceHandle: source
+      target: '17636454434770'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 17636454434770-source-17636453675380-target
+      source: '17636454434770'
+      sourceHandle: source
+      target: '17636453675380'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: end
+      id: 17636453675380-source-1760337012330-target
+      source: '17636453675380'
+      sourceHandle: source
+      target: '1760337012330'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1766401931887-source-1763566876598-target
+      source: '1766401931887'
+      sourceHandle: source
+      target: '1763566876598'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1760336693078-source-1766401931887-target
+      source: '1760336693078'
+      sourceHandle: source
+      target: '1766401931887'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: '198'
+          hint: ''
+          label: idsite
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: idsite
+        - default: '2025-01-01'
+          hint: ''
+          label: start_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: start_date
+        - default: '2025-01-31'
+          hint: ''
+          label: end_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: end_date
+        - default: ''
+          hint: ''
+          label: analysis_period_start_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: analysis_period_start_date
+        - default: ''
+          hint: ''
+          label: analysis_period_end_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: analysis_period_end_date
+        - default: mstl
+          hint: ''
+          label: decompose_model
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: decompose_model
+        - default: All
+          hint: ''
+          label: anomaly_detection_model
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: anomaly_detection_model
+        - default: visitors
+          hint: ''
+          label: metric
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: metric
+        - hide: true
+          hint: ''
+          label: denominator_metric
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: denominator_metric
+        - default: location_country
+          hint: ''
+          label: dimensions
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: dimensions
+        - default: true
+          hint: ''
+          label: dryrun
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: checkbox
+          variable: dryrun
+      height: 369
+      id: '1760336693078'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '17636453675380'
+          - body
+          value_type: string
+          variable: results
+        selected: false
+        title: End
+        type: end
+      height: 88
+      id: '1760337012330'
+      position:
+        x: 1652.0898054619006
+        y: 21
+      positionAbsolute:
+        x: 1652.0898054619006
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-86
+            key: ''
+            type: text
+            value: '{{#1763566876598.body#}}'
+          type: json
+        headers: content-type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 100
+        selected: false
+        ssl_verify: false
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Decompose
+        type: http-request
+        url: http://host.docker.internal:4141/decompose-timeseries
+        variables: []
+      height: 108
+      id: '1761142595643'
+      position:
+        x: 828.1705702841705
+        y: 21
+      positionAbsolute:
+        x: 828.1705702841705
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "function main({ result, metric, dryrun, idsite,startDate,endDate,denominator_metric,analysis_period_start_date,analysis_period_end_date,decompose_model,anomaly_detection_model})\
+          \ {\n    const first = result?.[0]?.result;\n    const data = first?.data\
+          \ ?? [];\n\n    return {\n        body: JSON.stringify({\n            data,\n\
+          \            metric,\n            dryrun,\n            idsite,         \
+          \   \n            startDate,\n            endDate,\n            analysis_period_start_date,\n\
+          \            analysis_period_end_date,            \n            denominator_metric,\n\
+          \            decompose_model,\n            anomaly_detection_model\n   \
+          \     })\n    };\n}\n"
+        code_language: javascript
+        outputs:
+          body:
+            children: null
+            type: string
+        selected: false
+        title: Decompose input
+        type: code
+        variables:
+        - value_selector:
+          - '1766401931887'
+          - json
+          value_type: array[object]
+          variable: result
+        - value_selector:
+          - '1760336693078'
+          - metric
+          value_type: string
+          variable: metric
+        - value_selector:
+          - '1760336693078'
+          - dryrun
+          value_type: boolean
+          variable: dryrun
+        - value_selector:
+          - '1760336693078'
+          - idsite
+          value_type: number
+          variable: idsite
+        - value_selector:
+          - '1760336693078'
+          - start_date
+          value_type: string
+          variable: startDate
+        - value_selector:
+          - '1760336693078'
+          - end_date
+          value_type: string
+          variable: endDate
+        - value_selector:
+          - '1760336693078'
+          - denominator_metric
+          value_type: string
+          variable: denominator_metric
+        - value_selector:
+          - '1760336693078'
+          - analysis_period_start_date
+          value_type: string
+          variable: analysis_period_start_date
+        - value_selector:
+          - '1760336693078'
+          - analysis_period_end_date
+          value_type: string
+          variable: analysis_period_end_date
+        - value_selector:
+          - '1760336693078'
+          - decompose_model
+          value_type: string
+          variable: decompose_model
+        - value_selector:
+          - '1760336693078'
+          - anomaly_detection_model
+          value_type: string
+          variable: anomaly_detection_model
+      height: 52
+      id: '1763566876598'
+      position:
+        x: 545.1788877209354
+        y: 21
+      positionAbsolute:
+        x: 545.1788877209354
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-86
+            key: ''
+            type: text
+            value: '{{#17636454434770.body#}}'
+          type: json
+        headers: content-type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 100
+        selected: false
+        ssl_verify: false
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Chi-square
+        type: http-request
+        url: http://host.docker.internal:4141/point-anomaly-root-cause-analysis/chi-square
+        variables: []
+      height: 124
+      id: '17636453675380'
+      position:
+        x: 1379.0393407798451
+        y: 21
+      positionAbsolute:
+        x: 1379.0393407798451
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({result, dryrun, dimensions,denominator_metric}) {\n\
+          \    return {\n        body: JSON.stringify({\n            ...JSON.parse(result),\n\
+          \            dryrun,            \n            denominator_metric,\n    \
+          \        dimensions: dimensions.split(',')\n        })\n    }\n}\n"
+        code_language: javascript
+        outputs:
+          body:
+            children: null
+            type: string
+        selected: false
+        title: Chi-square input
+        type: code
+        variables:
+        - value_selector:
+          - '1761142595643'
+          - body
+          value_type: string
+          variable: result
+        - value_selector:
+          - '1760336693078'
+          - dryrun
+          value_type: boolean
+          variable: dryrun
+        - value_selector:
+          - '1760336693078'
+          - dimensions
+          value_type: string
+          variable: dimensions
+        - value_selector:
+          - '1760336693078'
+          - denominator_metric
+          value_type: string
+          variable: denominator_metric
+      height: 52
+      id: '17636454434770'
+      position:
+        x: 1106.0307259780857
+        y: 21
+      positionAbsolute:
+        x: 1106.0307259780857
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: idsite
+            ja_JP: idsite
+            pt_BR: idsite
+            zh_Hans: idsite
+          llm_description: ''
+          max: null
+          min: null
+          name: idsite
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: start_date
+            ja_JP: start_date
+            pt_BR: start_date
+            zh_Hans: start_date
+          llm_description: ''
+          max: null
+          min: null
+          name: start_date
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: end_date
+            ja_JP: end_date
+            pt_BR: end_date
+            zh_Hans: end_date
+          llm_description: ''
+          max: null
+          min: null
+          name: end_date
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: metrics
+            ja_JP: metrics
+            pt_BR: metrics
+            zh_Hans: metrics
+          llm_description: ''
+          max: null
+          min: null
+          name: metrics
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          end_date: ''
+          idsite: ''
+          metrics: ''
+          start_date: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: 019b459b-7af2-7c37-bc69-fe2fbf012be0
+        provider_name: Daily statistics
+        provider_type: workflow
+        selected: false
+        title: Daily statistics
+        tool_configurations: {}
+        tool_description: ''
+        tool_label: Daily statistics
+        tool_name: fetch_daily_statistics
+        tool_node_version: '2'
+        tool_parameters:
+          end_date:
+            type: mixed
+            value: '{{#1760336693078.end_date#}}'
+          idsite:
+            type: mixed
+            value: '{{#1760336693078.idsite#}}'
+          metrics:
+            type: mixed
+            value: '{{#1760336693078.metric#}}'
+          start_date:
+            type: mixed
+            value: '{{#1760336693078.start_date#}}'
+        type: tool
+      height: 52
+      id: '1766401931887'
+      position:
+        x: 271.4265323769803
+        y: 21
+      positionAbsolute:
+        x: 271.4265323769803
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -47.915726998771106
+      y: 567.1780027527735
+      zoom: 0.6203384191881
+  rag_pipeline_variables: []

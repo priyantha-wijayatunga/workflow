@@ -1,0 +1,20 @@
+{
+  "train_data": [
+    { "date": "2026-01-01", "resid": 0.05 },
+    { "date": "2026-01-02", "resid": 0.04 },
+    { "date": "2026-01-03", "resid": 0.06 },
+    { "date": "2026-01-04", "resid": 0.05 },
+    { "date": "2026-01-05", "resid": 0.05 },
+    { "date": "2026-01-06", "resid": 0.04 },
+    { "date": "2026-01-07", "resid": 0.05 },
+    { "date": "2026-01-08", "resid": 0.06 }
+  ],
+  "analysis_data": [
+    { "date": "2026-01-09", "resid": 0.05 },
+    { "date": "2026-01-10", "resid": 0.04 },
+    { "date": "2026-01-11", "resid": 0.06 },
+    { "date": "2026-01-12", "resid": 1.2 },
+    { "date": "2026-01-13", "resid": 0.05 }
+  ],
+  "anomaly_detection_models": ["enhanced_zscore"]
+}

@@ -1,0 +1,30 @@
+{
+  "site_id": 123,
+  "data": [
+    {
+      "date": "2026-01-01",
+      "change_point": 0,
+      "trend": 10.0
+    },
+    {
+      "date": "2026-01-02",
+      "change_point": 0,
+      "trend": 10.2
+    },
+    {
+      "date": "2026-01-03",
+      "change_point": 1,
+      "trend": 15.0
+    },
+    {
+      "date": "2026-01-04",
+      "change_point": 0,
+      "trend": 15.2
+    },
+    {
+      "date": "2026-01-05",
+      "change_point": 0,
+      "trend": 15.4
+    }
+  ]
+}

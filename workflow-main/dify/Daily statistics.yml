@@ -1,0 +1,506 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: Daily statistics
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: jingfelix/graphql:0.0.1@aa0ac9724415e424bab10d17727501d178ac69d082b2ffdcfe2a21fd298a1f11
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 0ad147d5-214f-4895-b88f-019d679af151
+    name: apikey
+    selector:
+    - env
+    - apikey
+    value: 7a7ea9d5e2a7421984ce92ad72af3bc3
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1760338020456-source-1760431927786-target
+      source: '1760338020456'
+      sourceHandle: source
+      target: '1760431927786'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1760431927786-source-1760337012330-target
+      source: '1760431927786'
+      sourceHandle: source
+      target: '1760337012330'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1760336693078-source-1760439147480-target
+      source: '1760336693078'
+      sourceHandle: source
+      target: '1760439147480'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1760439147480-source-1760338020456-target
+      source: '1760439147480'
+      sourceHandle: source
+      target: '1760338020456'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: '198'
+          hint: ''
+          label: idsite
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: idsite
+        - default: '2024-12-31T23:00:00.000Z'
+          hint: ''
+          label: start_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: start_date
+        - default: '2025-01-31T22:59:59.999'
+          hint: ''
+          label: end_date
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: end_date
+        - default: visitors,visits
+          hint: ''
+          label: metrics
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: metrics
+      height: 187
+      id: '1760336693078'
+      position:
+        x: 31.898144961355683
+        y: 295.5
+      positionAbsolute:
+        x: 31.898144961355683
+        y: 295.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1760431927786'
+          - result
+          value_type: array[object]
+          variable: result
+        selected: false
+        title: End
+        type: end
+      height: 89
+      id: '1760337012330'
+      position:
+        x: 1317.7078477339546
+        y: 295.5
+      positionAbsolute:
+        x: 1317.7078477339546
+        y: 295.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the GraphQL API endpoint.
+            ja_JP: The URL of the GraphQL API endpoint.
+            pt_BR: The URL of the GraphQL API endpoint.
+            zh_Hans: GraphQL API 端点的 URL。
+          label:
+            en_US: GraphQL Endpoint
+            ja_JP: GraphQL Endpoint
+            pt_BR: GraphQL Endpoint
+            zh_Hans: GraphQL 端点
+          llm_description: ''
+          max: null
+          min: null
+          name: endpoint
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: POST
+          form: form
+          human_description:
+            en_US: The HTTP method to use for the request.
+            ja_JP: The HTTP method to use for the request.
+            pt_BR: The HTTP method to use for the request.
+            zh_Hans: 请求中使用的 HTTP 方法。
+          label:
+            en_US: GraphQL Method
+            ja_JP: GraphQL Method
+            pt_BR: GraphQL Method
+            zh_Hans: GraphQL 请求方法
+          llm_description: ''
+          max: null
+          min: null
+          name: method
+          options:
+          - icon: ''
+            label:
+              en_US: GET
+              ja_JP: GET
+              pt_BR: GET
+              zh_Hans: GET
+            value: GET
+          - icon: ''
+            label:
+              en_US: POST
+              ja_JP: POST
+              pt_BR: POST
+              zh_Hans: POST
+            value: POST
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The GraphQL query string.
+            ja_JP: The GraphQL query string.
+            pt_BR: The GraphQL query string.
+            zh_Hans: GraphQL 查询字符串。
+          label:
+            en_US: GraphQL Query
+            ja_JP: GraphQL Query
+            pt_BR: GraphQL Query
+            zh_Hans: GraphQL 查询
+          llm_description: ''
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional JSON string of variables for the GraphQL query.
+            ja_JP: Optional JSON string of variables for the GraphQL query.
+            pt_BR: Optional JSON string of variables for the GraphQL query.
+            zh_Hans: GraphQL 查询的可选 JSON 格式变量字符串。
+          label:
+            en_US: Variables (JSON)
+            ja_JP: Variables (JSON)
+            pt_BR: Variables (JSON)
+            zh_Hans: 变量 (JSON)
+          llm_description: ''
+          max: null
+          min: null
+          name: variables
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Optional JSON string of custom headers for the request (e.g.,
+              {"Authorization": "Bearer your_token"}).'
+            ja_JP: 'Optional JSON string of custom headers for the request (e.g.,
+              {"Authorization": "Bearer your_token"}).'
+            pt_BR: 'Optional JSON string of custom headers for the request (e.g.,
+              {"Authorization": "Bearer your_token"}).'
+            zh_Hans: '请求的可选 JSON 格式自定义请求头字符串（例如：{"Authorization": "Bearer your_token"}）。'
+          label:
+            en_US: Headers (JSON)
+            ja_JP: Headers (JSON)
+            pt_BR: Headers (JSON)
+            zh_Hans: 请求头 (JSON)
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional name for the operation (e.g., "GetUser" or "CreatePost").
+            ja_JP: Optional name for the operation (e.g., "GetUser" or "CreatePost").
+            pt_BR: Optional name for the operation (e.g., "GetUser" or "CreatePost").
+            zh_Hans: 操作的可选名称（例如："GetUser" 或 "CreatePost"）。
+          label:
+            en_US: Operation Name
+            ja_JP: Operation Name
+            pt_BR: Operation Name
+            zh_Hans: 操作名称
+          llm_description: ''
+          max: null
+          min: null
+          name: operation_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          endpoint: ''
+          headers: ''
+          method: ''
+          operation_name: ''
+          query: ''
+          variables: ''
+        provider_id: jingfelix/graphql/graphql
+        provider_name: jingfelix/graphql/graphql
+        provider_type: builtin
+        selected: false
+        title: GraphQL Request
+        tool_configurations:
+          method:
+            type: constant
+            value: POST
+        tool_description: Sends a custom GraphQL request to a specified endpoint and
+          returns the response.
+        tool_label: GraphQL Request
+        tool_name: graphql_request
+        tool_node_version: '2'
+        tool_parameters:
+          endpoint:
+            type: mixed
+            value: http://172.19.0.1:4005/graphql
+          headers:
+            type: mixed
+            value: '{ "Authorization": "Bearer {{#env.apikey#}}"}'
+          operation_name:
+            type: mixed
+            value: DailyStatistics
+          query:
+            type: mixed
+            value: "query DailyStatistics($idsite: Int!, $metrics: [JSON!]!, $dimensions:\
+              \ [JSON!]!, $startDate: DateTime!, $endDate: DateTime!) {\n  results(input:\
+              \ {\n    metrics: $metrics,\n    dimensions: $dimensions,\n    baseQuery:\
+              \ {\n      combinator: \"and\",\n      rules: [\n        {\n       \
+              \   field: \"visitSiteId\",\n          value: [\n            $idsite\n\
+              \          ],\n          operator: \"=\"\n        }\n      ]\n    }\n\
+              \    mainSegment: {\n      id: \"all\",\n      dateQuery: {\n      \
+              \  combinator: \"and\",\n        rules: [\n          {\n           \
+              \ field: \"date\",\n            value: [\n              $startDate,\n\
+              \              $endDate\n            ],\n            operator: \"between\"\
+              \n          }\n        ]\n      }\n    },\n    timeGranularity: DAY\n\
+              \  }) {    \n    segmentId\n    data   \n  }\n}\n"
+          variables:
+            type: mixed
+            value: '{{#1760439147480.variables#}}'
+        type: tool
+      height: 88
+      id: '1760338020456'
+      position:
+        x: 632.2182446510257
+        y: 295.5
+      positionAbsolute:
+        x: 632.2182446510257
+        y: 295.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({json}) {    \n    return {\n        result: json[0].data.results[0]\n\
+          \    };\n}\n"
+        code_language: javascript
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: Get result
+        type: code
+        variables:
+        - value_selector:
+          - '1760338020456'
+          - json
+          value_type: array[object]
+          variable: json
+      height: 52
+      id: '1760431927786'
+      position:
+        x: 933.1995825113413
+        y: 295.5
+      positionAbsolute:
+        x: 933.1995825113413
+        y: 295.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nfunction main({idsite, start_date, end_date, metrics}) {\n    const\
+          \ variables = JSON.stringify({\n        idsite: Number.parseInt(idsite),\n\
+          \        metrics: metrics.split(','),\n        dimensions: [],\n       \
+          \ startDate: start_date,\n        endDate: end_date,\n    });\n    return\
+          \ { variables };\n}"
+        code_language: javascript
+        outputs:
+          variables:
+            children: null
+            type: string
+        selected: true
+        title: Variables
+        type: code
+        variables:
+        - value_selector:
+          - '1760336693078'
+          - idsite
+          value_type: string
+          variable: idsite
+        - value_selector:
+          - '1760336693078'
+          - start_date
+          value_type: string
+          variable: start_date
+        - value_selector:
+          - '1760336693078'
+          - end_date
+          value_type: string
+          variable: end_date
+        - value_selector:
+          - '1760336693078'
+          - metrics
+          value_type: string
+          variable: metrics
+      height: 52
+      id: '1760439147480'
+      position:
+        x: 331.6788316295027
+        y: 295.5
+      positionAbsolute:
+        x: 331.6788316295027
+        y: 295.5
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 173.19875407032941
+      y: 2.489893196626724
+      zoom: 0.8346179317231214
+  rag_pipeline_variables: []

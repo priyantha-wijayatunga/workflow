@@ -1,0 +1,24 @@
+{
+  "data": [
+    { "date": "2026-01-01", "trend": 10.0, "visits": 100, "resid": -0.2, "season": 0.1 },
+    { "date": "2026-01-02", "trend": 10.2, "visits": 101, "resid": -0.1, "season": 0.1 },
+    { "date": "2026-01-03", "trend": 10.1, "visits": 99, "resid": -0.3, "season": 0.2 },
+    { "date": "2026-01-04", "trend": 10.3, "visits": 103, "resid": -0.2, "season": 0.2 },
+    { "date": "2026-01-05", "trend": 10.2, "visits": 102, "resid": -0.1, "season": 0.2 },
+    { "date": "2026-01-06", "trend": 10.4, "visits": 104, "resid": -0.1, "season": 0.3 },
+    { "date": "2026-01-07", "trend": 10.3, "visits": 103, "resid": -0.2, "season": 0.3 },
+    { "date": "2026-01-08", "trend": 25.0, "visits": 250, "resid": 0.1, "season": 0.4 },
+    { "date": "2026-01-09", "trend": 25.2, "visits": 252, "resid": 0.1, "season": 0.4 },
+    { "date": "2026-01-10", "trend": 25.4, "visits": 254, "resid": 0.2, "season": 0.4 },
+    { "date": "2026-01-11", "trend": 25.3, "visits": 253, "resid": 0.1, "season": 0.5 },
+    { "date": "2026-01-12", "trend": 25.5, "visits": 255, "resid": 0.2, "season": 0.5 },
+    { "date": "2026-01-13", "trend": 25.7, "visits": 257, "resid": 0.2, "season": 0.5 },
+    { "date": "2026-01-14", "trend": 25.6, "visits": 256, "resid": 0.1, "season": 0.5 },
+    { "date": "2026-01-15", "trend": 40.0, "visits": 400, "resid": 0.3, "season": 0.6 },
+    { "date": "2026-01-16", "trend": 40.2, "visits": 402, "resid": 0.3, "season": 0.6 },
+    { "date": "2026-01-17", "trend": 40.1, "visits": 401, "resid": 0.2, "season": 0.6 },
+    { "date": "2026-01-18", "trend": 40.3, "visits": 403, "resid": 0.3, "season": 0.6 },
+    { "date": "2026-01-19", "trend": 40.5, "visits": 405, "resid": 0.4, "season": 0.7 },
+    { "date": "2026-01-20", "trend": 40.4, "visits": 404, "resid": 0.3, "season": 0.7 }
+  ]
+}

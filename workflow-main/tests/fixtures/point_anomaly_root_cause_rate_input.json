@@ -1,0 +1,14 @@
+{
+  "data": [
+    {"dimension_value": "A", "numerator_normal": 80, "denominator_normal": 200, "numerator_anomaly": 30, "denominator_anomaly": 80},
+    {"dimension_value": "B", "numerator_normal": 20, "denominator_normal": 200, "numerator_anomaly": 25, "denominator_anomaly": 80},
+    {"dimension_value": "C", "numerator_normal": 45, "denominator_normal": 150, "numerator_anomaly": 55, "denominator_anomaly": 120},
+    {"dimension_value": "D", "numerator_normal": 12, "denominator_normal": 100, "numerator_anomaly": 8, "denominator_anomaly": 90},
+    {"dimension_value": "E", "numerator_normal": 200, "denominator_normal": 500, "numerator_anomaly": 60, "denominator_anomaly": 200}
+  ],
+  "options": {
+    "min_denominator": 50,
+    "p_threshold": 0.05,
+    "large_threshold": 5000
+  }
+}
